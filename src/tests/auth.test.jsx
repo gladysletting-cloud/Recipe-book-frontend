@@ -79,14 +79,28 @@ describe("Frontend authentication tests", () => {
   });
 
   it("signs in a user, keeps token in localStorage, and signs out", async () => {
-    global.fetch = vi.fn().mockResolvedValueOnce({
-      ok: true,
-      json: async () => ({
-        access_token: "token-abc",
-        token_type: "bearer",
-        user: { id: "1", username: "Ted", email: "ted@mail.com", role: "user", auth_provider: "local" },
-      }),
-    });
+   const mockUser = {
+      id: "1",
+      username: "Ted",
+      email: "ted@mail.com",
+      role: "user",
+      auth_provider: "local",
+    };
+
+    global.fetch = vi
+      .fn()
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          access_token: "token-abc",
+          token_type: "bearer",
+          user: mockUser,
+        }),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => mockUser,
+      });
 
     renderWithRouter("/login");
 
@@ -123,15 +137,28 @@ describe("Frontend authentication tests", () => {
   });
 
   it("registers a new user on /register", async () => {
-    global.fetch = vi.fn().mockResolvedValueOnce({
-      ok: true,
-      json: async () => ({
-        access_token: "token-new",
-        token_type: "bearer",
-        user: { id: "2", username: "ChefTwo", email: "two@mail.com", role: "user", auth_provider: "local" },
-      }),
-    });
+    const mockUser = {
+      id: "2",
+      username: "ChefTwo",
+      email: "two@mail.com",
+      role: "user",
+      auth_provider: "local",
+    };
 
+    global.fetch = vi
+      .fn()
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          access_token: "token-new",
+          token_type: "bearer",
+          user: mockUser,
+        }),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => mockUser,
+      });
     renderWithRouter("/register");
 
     fireEvent.change(screen.getByLabelText(/username/i), { target: { value: "ChefTwo" } });
