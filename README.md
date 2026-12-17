@@ -1,16 +1,28 @@
-# React + Vite
+# Recipe Book Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React web application for browsing, creating, scaling, and managing recipes, built to connect with the Recipe Book FastAPI backend.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- User authentication with registration, login, social login, and logout
+- Browse, search, and filter recipes by category
+- View full recipe details with scaled ingredient quantities by serving size
+- Match recipes based on ingredients you already have
+- Create, edit, and save favorite recipes
+- Admin controls for managing submitted content
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- Vite
+- Tailwind CSS
+- Fetch API / REST endpoints
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Clone the repository and install dependencies:
+
+```bash
+git clone <https://github.com/gladysletting-cloud/Recipe-book-frontend>
+cd <Recipe-book-frontend>
+npm install
