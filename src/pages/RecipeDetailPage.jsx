@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import FavoriteButton from "../components/FavoriteButton";
+import TipCreatorMpesa from "../components/TipCreatorMpesa";
 import { useAuth } from "../context/AuthContext";
 
 export default function RecipeDetailPage() {
@@ -281,6 +282,16 @@ export default function RecipeDetailPage() {
           )}
         </section>
       </div>
+      <section aria-labelledby="tip-creator-heading" className="mt-6">
+     <h2 id="tip-creator-heading" className="sr-only">
+       Tip Creator
+     </h2>
+     <TipCreatorMpesa
+       recipeId={recipe.id ?? Number(id)}
+       recipeTitle={recipe.title}
+       creatorName={recipe.author_name || recipe.creator_name || "Creator"}
+     />
+   </section>
     </main>
   );
 }
