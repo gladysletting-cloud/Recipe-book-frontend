@@ -30,7 +30,7 @@ export default function GoogleSignInButton({ onSuccess, onError }) {
       window.google.accounts.id.renderButton(buttonContainerRef.current, {
         theme: "outline",
         size: "large",
-        width: "100%",
+        
       });
     }
 
@@ -48,20 +48,13 @@ export default function GoogleSignInButton({ onSuccess, onError }) {
     document.body.appendChild(script);
   }, [clientId, hasRealClientId, onSuccess, onError]);
 
-  if (hasRealClientId) {
-    return <div ref={buttonContainerRef} className="flex justify-center" />;
+ if (!hasRealClientId) {
+    return (
+      <p className="text-center text-xs text-stone-500">
+        Google sign-in is not configured in this environment.
+      </p>
+    );
   }
 
-  return (
-    <button
-      type="button"
-      onClick={() => onSuccess("mock-google-cook@gmail.com")}
-      className="flex w-full items-center justify-center gap-2 rounded-lg border border-stone-300 bg-white px-4 py-2.5 text-sm font-medium text-stone-700 transition hover:bg-stone-50"
-    >
-      <span aria-hidden="true" className="font-bold text-orange-600">
-        G
-      </span>
-      Continue with Google
-    </button>
-  );
+  return <div ref={buttonContainerRef} className="flex justify-center" />;
 }
