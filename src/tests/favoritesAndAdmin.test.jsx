@@ -40,7 +40,7 @@ describe("Favorites and Admin dashboard tests", () => {
     localStorage.setItem("rb_token", "token-user");
     localStorage.setItem("rb_user", JSON.stringify(user));
 
-    global.fetch = createUrlMockFetch([
+    globalThis.fetch = createUrlMockFetch([
       { path: "/auth/me", method: "GET", data: user },
       {
         path: "/favorites",
@@ -74,7 +74,7 @@ describe("Favorites and Admin dashboard tests", () => {
     localStorage.setItem("rb_token", "token-admin");
     localStorage.setItem("rb_user", JSON.stringify(admin));
 
-    global.fetch = createUrlMockFetch([
+    globalThis.fetch = createUrlMockFetch([
       { path: "/auth/me", method: "GET", data: admin },
       {
         path: "/admin/recipes",

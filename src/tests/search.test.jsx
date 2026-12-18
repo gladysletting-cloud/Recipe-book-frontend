@@ -16,7 +16,7 @@ describe("Search and category filter tests", () => {
   });
 
   it("renders recipes and sends search query to API", async () => {
-    global.fetch = vi.fn().mockResolvedValue({
+    globalThis.fetch = vi.fn().mockResolvedValue({
       ok: true,
       json: async () => sampleRecipes,
     });
@@ -37,14 +37,14 @@ const searchInput = screen.getByPlaceholderText(/search recipes/i);
 fireEvent.change(searchInput, { target: { value: "Mandazi" } });
 
 await waitFor(() => {
-  expect(global.fetch).toHaveBeenLastCalledWith(
+  expect(globalThis.fetch).toHaveBeenLastCalledWith(
     expect.stringContaining("q=Mandazi")
   );
 });
   });
 
   it("filters recipes when a category button is clicked", async () => {
-    global.fetch = vi.fn().mockResolvedValue({
+    globalThis.fetch = vi.fn().mockResolvedValue({
       ok: true,
       json: async () => [sampleRecipes[1]],
     });
@@ -62,7 +62,7 @@ fireEvent.click(breakfastBtn);
 
 await waitFor(() => {
   expect(breakfastBtn).toHaveAttribute("aria-pressed", "true");
-  expect(global.fetch).toHaveBeenLastCalledWith(
+  expect(globalThis.fetch).toHaveBeenLastCalledWith(
     expect.stringContaining("category=Breakfast")
   );
 });

@@ -19,7 +19,6 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     if (!token) {
-      setLoading(false);
       return;
     }
 
@@ -38,13 +37,17 @@ export function AuthProvider({ children }) {
         }
 
         const profile = await response.json();
+
         if (isMounted) {
           setUser(profile);
           localStorage.setItem("rb_user", JSON.stringify(profile));
         }
       } catch {
         if (isMounted) {
-          logout();
+          setUser(null);
+          setToken(null);
+          localStorage.removeItem("rb_token");
+          localStorage.removeItem("rb_user");
         }
       } finally {
         if (isMounted) {
@@ -67,9 +70,6 @@ export function AuthProvider({ children }) {
     localStorage.setItem("rb_user", JSON.stringify(authData.user));
   }
 
-  /**
-   * Creates a new user account and starts an authenticated session.
-   */
   async function register(username, email, password) {
     const response = await fetch(`${API_URL}/auth/register`, {
       method: "POST",
@@ -80,6 +80,7 @@ export function AuthProvider({ children }) {
     });
 
     const data = await response.json();
+
     if (!response.ok) {
       throw new Error(data.detail || "Registration failed.");
     }
@@ -98,6 +99,7 @@ export function AuthProvider({ children }) {
     });
 
     const data = await response.json();
+
     if (!response.ok) {
       throw new Error(data.detail || "Invalid email or password.");
     }
@@ -116,6 +118,7 @@ export function AuthProvider({ children }) {
     });
 
     const data = await response.json();
+
     if (!response.ok) {
       throw new Error(data.detail || "Google sign-in failed.");
     }
@@ -124,12 +127,11 @@ export function AuthProvider({ children }) {
     return data.user;
   }
 
-  /**
-   * Clears the active session from React state and localStorage.
-   */
   function logout() {
     setToken(null);
     setUser(null);
+    setLoading(false);
+
     localStorage.removeItem("rb_token");
     localStorage.removeItem("rb_user");
   }
@@ -167,10 +169,13 @@ export function AuthProvider({ children }) {
   );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAuth() {
   const context = useContext(AuthContext);
+
   if (!context) {
     throw new Error("useAuth must be used inside an AuthProvider.");
   }
+
   return context;
 }

@@ -68,7 +68,7 @@ describe("Frontend authentication tests", () => {
       JSON.stringify({ id: "1", username: "Cook", email: "cook@mail.com", role: "user" })
     );
 
-    global.fetch = vi.fn().mockResolvedValueOnce({
+    globalThis.fetch = vi.fn().mockResolvedValueOnce({
       ok: true,
       json: async () => ({ id: "1", username: "Cook", email: "cook@mail.com", role: "user" }),
     });
@@ -87,7 +87,7 @@ describe("Frontend authentication tests", () => {
       auth_provider: "local",
     };
 
-    global.fetch = vi
+    globalThis.fetch = vi
       .fn()
       .mockResolvedValueOnce({
         ok: true,
@@ -120,7 +120,7 @@ describe("Frontend authentication tests", () => {
   });
 
   it("shows an error alert when login fails", async () => {
-    global.fetch = vi.fn().mockResolvedValueOnce({
+    globalThis.fetch = vi.fn().mockResolvedValueOnce({
       ok: false,
       json: async () => ({ detail: "Wrong email or password" }),
     });
@@ -145,7 +145,7 @@ describe("Frontend authentication tests", () => {
       auth_provider: "local",
     };
 
-    global.fetch = vi
+    globalThis.fetch = vi
       .fn()
       .mockResolvedValueOnce({
         ok: true,

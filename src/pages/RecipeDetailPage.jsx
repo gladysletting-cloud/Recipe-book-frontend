@@ -6,6 +6,7 @@ import { useAuth } from "../context/AuthContext";
 export default function RecipeDetailPage() {
   const { id } = useParams();
   const { authFetch } = useAuth();
+
   const [recipe, setRecipe] = useState(null);
   const [requestedServings, setRequestedServings] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -22,29 +23,43 @@ export default function RecipeDetailPage() {
 
       try {
         const params = new URLSearchParams();
+
         if (requestedServings && requestedServings > 0) {
           params.set("servings", String(requestedServings));
         }
+
         const queryString = params.toString();
         const url = `/recipes/${id}${queryString ? `?${queryString}` : ""}`;
+
         const response = await authFetch(url);
 
         if (response.status === 404) {
           if (isMounted) setNotFound(true);
           return;
         }
-        if (!response.ok) throw new Error("Failed to load recipe.");
+
+        if (!response.ok) {
+          throw new Error("Failed to load recipe.");
+        }
 
         const data = await response.json();
-        if (isMounted) setRecipe(data);
+
+        if (isMounted) {
+          setRecipe(data);
+        }
       } catch (error) {
-        if (isMounted) setErrorMessage(error.message);
+        if (isMounted) {
+          setErrorMessage(error.message);
+        }
       } finally {
-        if (isMounted) setLoading(false);
+        if (isMounted) {
+          setLoading(false);
+        }
       }
     }
 
     loadRecipe();
+
     return () => {
       isMounted = false;
     };
@@ -52,7 +67,9 @@ export default function RecipeDetailPage() {
 
   const currentServings = recipe?.servings || 2;
   const steps = recipe?.steps || recipe?.instructions || [];
-  const ingredients = Array.isArray(recipe?.ingredients) ? recipe.ingredients : [];
+  const ingredients = Array.isArray(recipe?.ingredients)
+    ? recipe.ingredients
+    : [];
 
   function changeServings(delta) {
     const next = Math.min(100, Math.max(1, currentServings + delta));
@@ -76,6 +93,7 @@ export default function RecipeDetailPage() {
         >
           {errorMessage}
         </div>
+
         <Link
           to="/"
           className="mt-4 inline-block text-sm font-semibold text-teal-700 hover:underline"
@@ -90,10 +108,14 @@ export default function RecipeDetailPage() {
     return (
       <main className="mx-auto max-w-4xl px-4 py-8">
         <div className="rounded-2xl border border-stone-200 bg-white p-8 text-center">
-          <h1 className="text-xl font-bold text-stone-900">Recipe not found</h1>
+          <h1 className="text-xl font-bold text-stone-900">
+            Recipe not found
+          </h1>
+
           <p className="mt-2 text-sm text-stone-600">
             This recipe may have been removed or is no longer available.
           </p>
+
           <Link
             to="/"
             className="mt-4 inline-block rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800"
@@ -120,17 +142,23 @@ export default function RecipeDetailPage() {
             <span className="rounded-full bg-orange-100 px-2.5 py-0.5 text-xs font-medium text-orange-800">
               {recipe.category || "General"}
             </span>
+
             <span className="rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-medium text-stone-700">
               {currentServings} servings
             </span>
           </div>
-          <h1 className="text-3xl font-bold text-stone-900">{recipe.title}</h1>
+
+          <h1 className="text-3xl font-bold text-stone-900">
+            {recipe.title}
+          </h1>
+
           {recipe.description && (
             <p className="mt-2 max-w-2xl text-sm text-stone-600">
               {recipe.description}
             </p>
           )}
         </div>
+
         <FavoriteButton recipeId={recipe.id ?? id} />
       </header>
 
@@ -139,13 +167,18 @@ export default function RecipeDetailPage() {
         className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm"
       >
         <div>
-          <h2 id="servings-heading" className="text-base font-semibold text-stone-900">
+          <h2
+            id="servings-heading"
+            className="text-base font-semibold text-stone-900"
+          >
             Adjust servings
           </h2>
+
           <p className="mt-1 text-xs text-stone-600">
             Ingredient quantities are scaled to the number of servings.
           </p>
         </div>
+
         <div className="flex items-center gap-3">
           <button
             type="button"
@@ -156,12 +189,14 @@ export default function RecipeDetailPage() {
           >
             −
           </button>
+
           <span
             aria-live="polite"
             className="min-w-10 text-center text-lg font-bold text-teal-800"
           >
             {currentServings}
           </span>
+
           <button
             type="button"
             onClick={() => changeServings(1)}
@@ -179,16 +214,23 @@ export default function RecipeDetailPage() {
           aria-labelledby="ingredients-heading"
           className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm"
         >
-          <h2 id="ingredients-heading" className="text-lg font-bold text-stone-900">
+          <h2
+            id="ingredients-heading"
+            className="text-lg font-bold text-stone-900"
+          >
             Ingredients
           </h2>
+
           {ingredients.length === 0 ? (
-            <p className="mt-3 text-sm text-stone-600">No ingredients listed.</p>
+            <p className="mt-3 text-sm text-stone-600">
+              No ingredients listed.
+            </p>
           ) : (
             <ul className="mt-3 divide-y divide-stone-100 text-sm">
               {ingredients.map((ingredient, index) => {
                 const quantity =
-                  ingredient.quantity !== null && ingredient.quantity !== undefined
+                  ingredient.quantity !== null &&
+                  ingredient.quantity !== undefined
                     ? `${ingredient.quantity}${ingredient.unit ? ` ${ingredient.unit}` : ""}`
                     : "";
 
@@ -200,6 +242,7 @@ export default function RecipeDetailPage() {
                     <span className="text-stone-800">
                       {ingredient.display || ingredient.name}
                     </span>
+
                     {quantity && (
                       <span className="shrink-0 font-medium text-stone-600">
                         {quantity}
@@ -216,11 +259,17 @@ export default function RecipeDetailPage() {
           aria-labelledby="steps-heading"
           className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm"
         >
-          <h2 id="steps-heading" className="text-lg font-bold text-stone-900">
+          <h2
+            id="steps-heading"
+            className="text-lg font-bold text-stone-900"
+          >
             Instructions
           </h2>
+
           {steps.length === 0 ? (
-            <p className="mt-3 text-sm text-stone-600">No instructions listed.</p>
+            <p className="mt-3 text-sm text-stone-600">
+              No instructions listed.
+            </p>
           ) : (
             <ol className="mt-3 list-decimal space-y-3 pl-5 text-sm text-stone-700">
               {steps.map((step, index) => (
