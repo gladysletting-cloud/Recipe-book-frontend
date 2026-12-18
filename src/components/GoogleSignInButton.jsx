@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+let initializedClientId = "";
 
 export default function GoogleSignInButton({ onSuccess, onError }) {
   const buttonContainerRef = useRef(null);
@@ -16,21 +17,23 @@ export default function GoogleSignInButton({ onSuccess, onError }) {
         return;
       }
 
-      window.google.accounts.id.initialize({
-        client_id: clientId,
-        callback: (response) => {
-          if (response.credential) {
-            onSuccess(response.credential);
-          } else {
-            onError?.("Google sign-in did not return a credential.");
-          }
-        },
-      });
+     if (initializedClientId !== clientId) {
+  window.google.accounts.id.initialize({
+    client_id: clientId,
+    callback: (response) => {
+      if (response?.credential) {
+        onSuccessRef.current?.(response.credential);
+      } else {
+        onErrorRef.current?.("Google sign-in did not return a credential.");
+      }
+    },
+  });
+  initializedClientId = clientId;
+}
 
       window.google.accounts.id.renderButton(buttonContainerRef.current, {
         theme: "outline",
         size: "large",
-        
       });
     }
 
