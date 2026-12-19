@@ -1,6 +1,6 @@
 # Recipe Book Frontend
 
-A React web application for the **Recipe Book System**, designed so anyone—whether they are a home cook, a food creator, a teammate, or a first-time reviewer—can understand what the website does, how it works, and how to run or deploy it.
+A React web application for the **Recipe Book System**, designed so anyone—whether they are a home cook, a food creator, a teammate, or a first-time reviewer—can understand what the website does, how it works.
 
 ---
 
@@ -27,7 +27,7 @@ The browser screen itself does **not** store the master database or talk directl
 
 ---
 
-## Pages & Features Explained for Everyone
+## Pages & Features Explained 
 
 * **Recipes Home (`/` — `RecipesPage.jsx`):** The main catalog where visitors browse available dishes.
 * **Recipe Detail (`/recipes/:id` — `RecipeDetailPage.jsx`):** Shows the full recipe—title, category, description, ingredients, step-by-step instructions, a favorite button, serving scaling controls (`1` to `100`), and the M-Pesa tip box at the bottom.
@@ -39,23 +39,15 @@ The browser screen itself does **not** store the master database or talk directl
 
 ---
 
-## Project Structure
+## LINK OF THE REPOSITORIES
 
-```text
-src/
-├── components/
-│   ├── FavoriteButton.jsx
-│   ├── ProtectedRoute.jsx
-│   └── TipCreatorMpesa.jsx
-├── context/
-│   └── AuthContext.jsx
-├── pages/
-│   ├── AdminDashboardPage.jsx
-│   ├── FavoritesPage.jsx
-│   ├── LoginPage.jsx
-│   ├── RecipeDetailPage.jsx
-│   ├── RecipesPage.jsx
-│   ├── RegisterPage.jsx
-│   └── WhatCanICookPage.jsx
-├── App.jsx
-└── main.jsx
+Recipe-book-frontend:"https://github.com/gladysletting-cloud/Recipe-book-frontend"
+
+Recipe-book-backend:"https://github.com/gladysletting-cloud/Recipe-book-backend"
+
+## LINK OF THE DEPLOYED WEBSITE
+
+FRONTEND:"https://recipe-book-frontend-ed55.onrender.com/"
+
+
+BACKEND:"https://recipe-book-backend-4npn.onrender.com"
