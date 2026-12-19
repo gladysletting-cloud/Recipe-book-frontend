@@ -3,10 +3,16 @@ let initializedClientId = "";
 
 export default function GoogleSignInButton({ onSuccess, onError }) {
   const buttonContainerRef = useRef(null);
+  const onSuccessRef = useRef(onSuccess);
+  const onErrorRef = useRef(onError);
   const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
   const hasRealClientId =
     Boolean(clientId) && !clientId.startsWith("your-google-oauth");
-
+  useEffect(() => {
+    onSuccessRef.current = onSuccess;
+    onErrorRef.current = onError;
+  }, [onSuccess, onError]);
+  
   useEffect(() => {
     if (!hasRealClientId) {
       return;
