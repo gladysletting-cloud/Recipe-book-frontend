@@ -58,7 +58,7 @@ function Navbar() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <AuthProvider>
         <div className="min-h-screen bg-stone-50 text-stone-900">
           <Navbar />
