@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL;
+const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL ||
+  import.meta.env.VITE_API_URL ||
+  "https://recipe-book-backend-4npn.onrender.com"
+).replace(/\/+$/, "");
 const PRESETS = [20, 50, 100, 200];
 
 export default function TipCreatorMpesa({
